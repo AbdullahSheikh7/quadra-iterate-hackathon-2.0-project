@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="sky-cm" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#D7E5EA"/>
+      <stop offset="58%" stop-color="#F6E5D6"/>
+      <stop offset="100%" stop-color="#FFBA92"/>
+    </linearGradient>
+    <linearGradient id="stone-cm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF1E6"/>
+      <stop offset="100%" stop-color="#E5D1BE"/>
+    </linearGradient>
+    <linearGradient id="shadow-cm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#BA9378"/>
+      <stop offset="100%" stop-color="#8B634E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky-cm)"/>
+  <circle cx="960" cy="150" r="110" fill="#FFF6E5" opacity="0.85"/>
+  <!-- Travertine floor -->
+  <rect x="0" y="545" width="1200" height="130" fill="#EBD8C5"/>
+  <!-- Diagonal sunbeams on floor -->
+  <polygon points="150,545 360,545 530,675 260,675" fill="#FFF7EC" opacity="0.65"/>
+  <polygon points="470,545 680,545 860,675 590,675" fill="#FFF7EC" opacity="0.65"/>
+  <polygon points="790,545 1000,545 1170,675 910,675" fill="#FFF7EC" opacity="0.65"/>
+  <!-- Inner shadowed colonnade wall -->
+  <path d="M0,0 H1200 V545 H1030 V285 A135,135 0 0 0 760,285 V545 H710 V285 A135,135 0 0 0 440,285 V545 H390 V285 A135,135 0 0 0 120,285 V545 H0 Z" fill="url(#stone-cm)"/>
+  <!-- Arch depth bevels -->
+  <path d="M120,285 A135,135 0 0 1 390,285 L390,545 L356,545 L356,285 A101,101 0 0 0 154,285 Z" fill="url(#shadow-cm)" opacity="0.45"/>
+  <path d="M440,285 A135,135 0 0 1 710,285 L710,545 L676,545 L676,285 A101,101 0 0 0 474,285 Z" fill="url(#shadow-cm)" opacity="0.45"/>
+  <path d="M760,285 A135,135 0 0 1 1030,285 L1030,545 L996,545 L996,285 A101,101 0 0 0 794,285 Z" fill="url(#shadow-cm)" opacity="0.45"/>
+</svg>

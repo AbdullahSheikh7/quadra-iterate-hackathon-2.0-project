@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="sky-pco" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE4CF"/>
+      <stop offset="55%" stop-color="#FFAF87"/>
+      <stop offset="100%" stop-color="#F26E4B"/>
+    </linearGradient>
+    <linearGradient id="sea-pco" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A868E"/>
+      <stop offset="100%" stop-color="#1E4B54"/>
+    </linearGradient>
+    <linearGradient id="cliff-pco" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E7B38B"/>
+      <stop offset="100%" stop-color="#9E5E3E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="470" fill="url(#sky-pco)"/>
+  <circle cx="570" cy="295" r="76" fill="#FFF2D6" opacity="0.9"/>
+  <rect x="0" y="465" width="800" height="535" fill="url(#sea-pco)"/>
+  <!-- Sun reflection on calm teal water -->
+  <ellipse cx="570" cy="515" rx="95" ry="12" fill="#FFD39F" opacity="0.68"/>
+  <ellipse cx="570" cy="555" rx="68" ry="8" fill="#FFD39F" opacity="0.52"/>
+  <ellipse cx="570" cy="595" rx="44" ry="6" fill="#FFD39F" opacity="0.38"/>
+  <!-- Sandstone Coastal Cliffs -->
+  <path d="M0 540 L260 590 L440 725 L380 1000 L0 1000 Z" fill="url(#cliff-pco)"/>
+  <path d="M0 720 L210 740 L310 1000 L0 1000 Z" fill="#C97F58"/>
+  <!-- Winding Golden Cliff Path -->
+  <path d="M120 1000 C165 895, 225 830, 175 740 C145 685, 210 645, 295 620" fill="none" stroke="#F7D9BA" stroke-width="44" stroke-linecap="round"/>
+  <path d="M120 1000 C165 895, 225 830, 175 740 C145 685, 210 645, 295 620" fill="none" stroke="#FFF1DF" stroke-width="18" stroke-linecap="round" opacity="0.65"/>
+</svg>

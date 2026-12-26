@@ -1,0 +1,1176 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AccountStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  DEACTIVATED
+}
+
+enum UserEmailType {
+  UNIVERSITY
+  PERSONAL
+}
+
+enum GroupType {
+  BATCH
+  DEPARTMENT
+  SECTION
+  SOCIETY
+  STARTUP
+}
+
+enum GroupRole {
+  MEMBER
+  MODERATOR
+  ADMIN
+}
+
+enum PostKind {
+  POST
+  REEL
+  ACHIEVEMENT
+  INTERNSHIP
+  STARTUP
+  FACULTY
+}
+
+enum Visibility {
+  PUBLIC
+  UNIVERSITY
+  BATCH
+  DEPARTMENT
+  SECTION
+  GROUP
+  PRIVATE
+}
+
+enum ModerationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  FLAGGED
+}
+
+enum ReactionType {
+  LIKE
+  LOVE
+  CELEBRATE
+  SUPPORT
+}
+
+enum RecommendationAction {
+  LIKE
+  SAVE
+  SHARE
+  HIDE
+  NOT_INTERESTED
+}
+
+enum CarpoolLifespan {
+  TODAY
+  CUSTOM_DATE
+  DAILY
+}
+
+enum CarpoolStatus {
+  OPEN
+  FULL
+  CANCELLED
+  COMPLETED
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+enum ListingCondition {
+  NEW
+  LIKE_NEW
+  GOOD
+  FAIR
+}
+
+enum ListingStatus {
+  ACTIVE
+  SOLD
+  REMOVED
+}
+
+enum StartupStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+}
+
+enum ApplicationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
+}
+
+enum BoostPlan {
+  SPARK
+  SPOTLIGHT
+  LAUNCHPAD
+}
+
+enum BoostStatus {
+  ACTIVE
+  EXPIRED
+  CANCELLED
+}
+
+enum BoostTargetType {
+  LISTING
+  STARTUP
+  PROFILE
+}
+
+enum SocietyRole {
+  MEMBER
+  OFFICER
+  ADMIN
+}
+
+enum ElectionStatus {
+  DRAFT
+  OPEN
+  CLOSED
+  PUBLISHED
+}
+
+enum NoticeCategory {
+  EXAM
+  SCHOLARSHIP
+  HACKATHON
+  GENERAL
+}
+
+enum LabStatus {
+  OPEN
+  CLOSED
+}
+
+enum LabApplicationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+enum NotificationType {
+  SYSTEM
+  POST
+  COMMENT
+  REACTION
+  MESSAGE
+  ELECTION
+  CARPOOL
+  MARKETPLACE
+  HUB
+}
+
+enum ReportStatus {
+  OPEN
+  REVIEWING
+  RESOLVED
+  DISMISSED
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+  UNDISCLOSED
+}
+
+enum VerificationType {
+  EMAIL_VERIFY
+  PASSWORD_RESET
+}
+
+model University {
+  id          String   @id @default(uuid()) @db.Uuid
+  slug        String   @unique
+  name        String
+  shortName   String?
+  isPlatform  Boolean  @default(false)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  domains         UniversityEmailDomain[]
+  idFormats       UniversityIdFormat[]
+  registryEntries StudentRegistryEntry[]
+  campuses        Campus[]
+  departments     Department[]
+  batches         Batch[]
+  sections        Section[]
+  users           User[]
+  groups          Group[]
+  posts           Post[]
+  carpools        CarpoolRide[]
+  listings        Listing[]
+  startups        Startup[]
+  boosts          BoostCampaign[]
+  societies       Society[]
+  elections       Election[]
+  notices         Notice[]
+  facultyLabs     FacultyLab[]
+  notifications   Notification[]
+  moderationFlags ModerationFlag[]
+  auditLogs       AuditLog[]
+}
+
+model UniversityEmailDomain {
+  id                String    @id @default(uuid()) @db.Uuid
+  universityId      String    @db.Uuid
+  domain            String    @unique
+  allowSubdomains   Boolean   @default(false)
+  verificationToken String?
+  verifiedAt        DateTime?
+  createdAt         DateTime  @default(now())
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@index([universityId])
+}
+
+model UniversityIdFormat {
+  id           String   @id @default(uuid()) @db.Uuid
+  universityId String   @db.Uuid
+  key          String
+  description  String?
+  example      String?
+  createdAt    DateTime @default(now())
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@unique([universityId, key])
+}
+
+model StudentRegistryEntry {
+  id                 String   @id @default(uuid()) @db.Uuid
+  universityId       String   @db.Uuid
+  universityIdNumber String
+  fullName           String
+  universityEmail    String
+  batchYear          Int
+  departmentCode     String
+  sectionName        String
+  graduationYear     Int?
+  isAlumni           Boolean  @default(false)
+  createdAt          DateTime @default(now())
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@unique([universityId, universityIdNumber])
+  @@unique([universityId, universityEmail])
+}
+
+model Campus {
+  id           String   @id @default(uuid()) @db.Uuid
+  universityId String   @db.Uuid
+  name         String
+  city         String?
+  createdAt    DateTime @default(now())
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@unique([universityId, name])
+}
+
+model Department {
+  id           String   @id @default(uuid()) @db.Uuid
+  universityId String   @db.Uuid
+  code         String
+  name         String
+  createdAt    DateTime @default(now())
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  sections   Section[]
+  groups     Group[]
+  posts      Post[]
+  societies  Society[]
+  facultyLabs FacultyLab[]
+
+  @@unique([universityId, code])
+}
+
+model Batch {
+  id           String   @id @default(uuid()) @db.Uuid
+  universityId String   @db.Uuid
+  year         Int
+  label        String?
+  createdAt    DateTime @default(now())
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  sections Section[]
+  groups   Group[]
+  posts    Post[]
+
+  @@unique([universityId, year])
+}
+
+model Section {
+  id           String   @id @default(uuid()) @db.Uuid
+  universityId String   @db.Uuid
+  departmentId String   @db.Uuid
+  batchId      String   @db.Uuid
+  name         String
+  createdAt    DateTime @default(now())
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  department Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  batch      Batch      @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  groups     Group[]
+  posts      Post[]
+
+  @@unique([universityId, departmentId, batchId, name])
+}
+
+model User {
+  id                   String        @id @default(uuid()) @db.Uuid
+  universityId         String        @db.Uuid
+  universityIdNumber   String?
+  status               AccountStatus @default(PENDING)
+  isPlatformAdmin      Boolean       @default(false)
+  passwordHash         String
+  passwordChangedAt    DateTime      @default(now())
+  tokenVersion         Int           @default(0)
+  emailVerifiedAt      DateTime?
+  universityVerifiedAt DateTime?
+  alumniAt             DateTime?
+  failedLoginAttempts  Int           @default(0)
+  lockedUntil          DateTime?
+  mfaEnabled           Boolean       @default(false)
+  mfaSecretEncrypted   String?
+  lastLoginAt          DateTime?
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
+  deletedAt            DateTime?
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Restrict)
+
+  emails               UserEmail[]
+  profile              UserProfile?
+  privateProfile       UserPrivateProfile?
+  privacy              UserPrivacySettings?
+  interests            UserInterest[]
+  roles                UserRole[]                   @relation("UserRoles")
+  assignedRoles        UserRole[]                   @relation("RoleAssignedBy")
+  sessions             Session[]
+  verificationTokens   VerificationToken[]
+  passwordResetTokens  PasswordResetToken[]
+  mfaRecoveryCodes     MfaRecoveryCode[]
+  auditLogs            AuditLog[]                   @relation("AuditActor")
+  groupMemberships     GroupMembership[]
+  chatMessages         ChatMessage[]
+  messageReads         MessageRead[]
+  posts                Post[]
+  comments             Comment[]
+  reactions            Reaction[]
+  bookmarks            Bookmark[]
+  recommendationPref   RecommendationPreference?
+  recommendationFeed   RecommendationFeedback[]
+  carpoolRides         CarpoolRide[]                @relation("CarpoolDriver")
+  carpoolBookings      CarpoolBooking[]             @relation("CarpoolPassenger")
+  listings             Listing[]
+  startups             Startup[]
+  startupApplications  StartupApplication[]
+  boostCampaigns       BoostCampaign[]
+  societyMemberships   SocietyMembership[]
+  societyAdminOf       Society[]                    @relation("SocietyAdmin")
+  announcements        Announcement[]
+  eventRsvps           EventRsvp[]
+  candidates           Candidate[]
+  electionVoters       ElectionVoter[]
+  notices              Notice[]
+  facultyLabs          FacultyLab[]
+  labApplications      LabApplication[]
+  notifications        Notification[]
+  moderationFlags      ModerationFlag[]             @relation("ModerationReporter")
+  reviewedFlags        ModerationFlag[]             @relation("ModerationReviewer")
+
+  @@unique([universityId, universityIdNumber])
+  @@index([universityId, status])
+  @@index([isPlatformAdmin])
+}
+
+model UserEmail {
+  id           String        @id @default(uuid()) @db.Uuid
+  userId       String        @db.Uuid
+  email        String        @unique
+  type         UserEmailType
+  verifiedAt   DateTime?
+  isPrimary    Boolean       @default(false)
+  loginEnabled Boolean       @default(false)
+  retiredAt    DateTime?
+  createdAt    DateTime      @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([type, verifiedAt])
+}
+
+model UserProfile {
+  userId          String   @id @db.Uuid
+  displayName     String
+  headline        String?
+  bio             String?
+  avatarUrl       String?
+  linkedinUrl     String?
+  githubUrl       String?
+  instagramUrl    String?
+  whatsappNumber  String?
+  currentRole     String?
+  company         String?
+  city            String?
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model UserPrivateProfile {
+  userId           String    @id @db.Uuid
+  phone            String?
+  gender           Gender    @default(UNDISCLOSED)
+  genderVerifiedAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model UserPrivacySettings {
+  userId                String     @id @db.Uuid
+  profileVisibility     Visibility @default(UNIVERSITY)
+  showEmail             Boolean    @default(false)
+  showPhone             Boolean    @default(false)
+  showSocialLinks       Boolean    @default(true)
+  discoverableInAlumni  Boolean    @default(true)
+  allowRecruiterContact Boolean    @default(false)
+  personalizationEnabled Boolean   @default(true)
+  allowDirectMessages   Boolean    @default(true)
+  updatedAt             DateTime   @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Interest {
+  id    String @id @default(uuid()) @db.Uuid
+  key   String @unique
+  label String
+
+  users UserInterest[]
+}
+
+model UserInterest {
+  userId     String  @db.Uuid
+  interestId String  @db.Uuid
+  weight     Float   @default(1)
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  interest Interest @relation(fields: [interestId], references: [id], onDelete: Cascade)
+
+  @@id([userId, interestId])
+}
+
+model Role {
+  id          String   @id @default(uuid()) @db.Uuid
+  key         String   @unique
+  name        String
+  description String?
+  isSystem    Boolean  @default(true)
+
+  users       UserRole[]
+  permissions RolePermission[]
+}
+
+model Permission {
+  id          String   @id @default(uuid()) @db.Uuid
+  key         String   @unique
+  description String?
+
+  roles RolePermission[]
+}
+
+model RolePermission {
+  roleId       String @db.Uuid
+  permissionId String @db.Uuid
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+}
+
+model UserRole {
+  userId       String   @db.Uuid
+  roleId       String   @db.Uuid
+  universityId String?  @db.Uuid
+  assignedById String?  @db.Uuid
+  createdAt    DateTime @default(now())
+
+  user       User  @relation("UserRoles", fields: [userId], references: [id], onDelete: Cascade)
+  role       Role  @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  assignedBy User? @relation("RoleAssignedBy", fields: [assignedById], references: [id], onDelete: SetNull)
+
+  @@id([userId, roleId])
+  @@index([universityId])
+}
+
+model Session {
+  id             String    @id @default(uuid()) @db.Uuid
+  userId         String    @db.Uuid
+  tokenHash      String    @unique
+  familyId       String    @db.Uuid
+  userAgent      String?
+  ip             String?
+  expiresAt      DateTime
+  revokedAt      DateTime?
+  revokedReason  String?
+  replacedByHash String?
+  lastUsedAt     DateTime  @default(now())
+  createdAt      DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
+}
+
+model VerificationToken {
+  id        String           @id @default(uuid()) @db.Uuid
+  userId    String           @db.Uuid
+  type      VerificationType
+  tokenHash String           @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  metadata  Json?
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model MfaRecoveryCode {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  codeHash  String
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model AuditLog {
+  id           String   @id @default(uuid()) @db.Uuid
+  universityId String?  @db.Uuid
+  actorId      String?  @db.Uuid
+  action       String
+  entityType   String?
+  entityId     String?
+  ip           String?
+  userAgent    String?
+  requestId    String?
+  metadata     Json?
+  createdAt    DateTime @default(now())
+
+  university University? @relation(fields: [universityId], references: [id], onDelete: SetNull)
+  actor      User?       @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([universityId, createdAt])
+  @@index([actorId, createdAt])
+}
+
+model Group {
+  id           String    @id @default(uuid()) @db.Uuid
+  universityId String    @db.Uuid
+  type         GroupType
+  name         String
+  description  String?
+  batchId      String?   @db.Uuid
+  departmentId String?   @db.Uuid
+  sectionId    String?   @db.Uuid
+  societyId    String?   @db.Uuid
+  createdAt    DateTime  @default(now())
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  batch      Batch?      @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  department Department? @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  section    Section?    @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  society    Society?    @relation(fields: [societyId], references: [id], onDelete: Cascade)
+
+  members  GroupMembership[]
+  messages ChatMessage[]
+  posts    Post[]
+
+  @@index([universityId, type])
+  @@index([batchId])
+  @@index([departmentId])
+  @@index([sectionId])
+}
+
+model GroupMembership {
+  groupId  String    @db.Uuid
+  userId   String    @db.Uuid
+  role     GroupRole @default(MEMBER)
+  joinedAt DateTime  @default(now())
+
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, userId])
+  @@index([userId])
+}
+
+model ChatMessage {
+  id               String           @id @default(uuid()) @db.Uuid
+  groupId          String           @db.Uuid
+  authorId         String           @db.Uuid
+  body             String
+  attachmentUrl    String?
+  replyToId        String?          @db.Uuid
+  moderationStatus ModerationStatus @default(APPROVED)
+  createdAt        DateTime         @default(now())
+  editedAt         DateTime?
+  deletedAt        DateTime?
+
+  group   Group         @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  author  User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  replyTo ChatMessage?  @relation("ChatReplies", fields: [replyToId], references: [id], onDelete: SetNull)
+  replies ChatMessage[] @relation("ChatReplies")
+  reads   MessageRead[]
+
+  @@index([groupId, createdAt])
+}
+
+model MessageRead {
+  messageId String   @db.Uuid
+  userId    String   @db.Uuid
+  readAt    DateTime @default(now())
+
+  message ChatMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  user    User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([messageId, userId])
+}
+
+model Post {
+  id               String           @id @default(uuid()) @db.Uuid
+  universityId     String           @db.Uuid
+  authorId         String           @db.Uuid
+  kind             PostKind         @default(POST)
+  visibility       Visibility       @default(UNIVERSITY)
+  title            String?
+  body             String
+  batchId          String?          @db.Uuid
+  departmentId     String?          @db.Uuid
+  sectionId        String?          @db.Uuid
+  groupId          String?          @db.Uuid
+  societyId        String?          @db.Uuid
+  moderationStatus ModerationStatus @default(APPROVED)
+  moderationReason String?
+  likeCount        Int              @default(0)
+  commentCount     Int              @default(0)
+  shareCount       Int              @default(0)
+  bookmarkCount    Int              @default(0)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  deletedAt        DateTime?
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  author     User        @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  batch      Batch?      @relation(fields: [batchId], references: [id], onDelete: SetNull)
+  department Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  section    Section?    @relation(fields: [sectionId], references: [id], onDelete: SetNull)
+  group      Group?      @relation(fields: [groupId], references: [id], onDelete: SetNull)
+  society    Society?    @relation(fields: [societyId], references: [id], onDelete: SetNull)
+
+  media      PostMedia[]
+  comments   Comment[]
+  reactions  Reaction[]
+  bookmarks  Bookmark[]
+  feedback   RecommendationFeedback[]
+
+  @@index([universityId, createdAt])
+  @@index([universityId, kind, createdAt])
+  @@index([authorId, createdAt])
+}
+
+model PostMedia {
+  id        String   @id @default(uuid()) @db.Uuid
+  postId    String   @db.Uuid
+  url       String
+  type      String
+  width     Int?
+  height    Int?
+  alt       String?
+  createdAt DateTime @default(now())
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([postId])
+}
+
+model Comment {
+  id        String    @id @default(uuid()) @db.Uuid
+  postId    String    @db.Uuid
+  authorId  String    @db.Uuid
+  body      String
+  parentId  String?   @db.Uuid
+  createdAt DateTime  @default(now())
+  deletedAt DateTime?
+
+  post    Post      @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author  User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  parent  Comment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies Comment[] @relation("CommentReplies")
+
+  @@index([postId, createdAt])
+}
+
+model Reaction {
+  id        String       @id @default(uuid()) @db.Uuid
+  postId    String       @db.Uuid
+  userId    String       @db.Uuid
+  type      ReactionType @default(LIKE)
+  createdAt DateTime     @default(now())
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, userId])
+}
+
+model Bookmark {
+  postId    String   @db.Uuid
+  userId    String   @db.Uuid
+  createdAt DateTime @default(now())
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([postId, userId])
+}
+
+model RecommendationPreference {
+  userId                 String   @id @db.Uuid
+  personalizationEnabled Boolean  @default(true)
+  discoveryEnabled       Boolean  @default(true)
+  interestWeight         Float    @default(1)
+  freshnessWeight        Float    @default(1)
+  popularityWeight       Float    @default(1)
+  updatedAt              DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model RecommendationFeedback {
+  id        String               @id @default(uuid()) @db.Uuid
+  userId    String               @db.Uuid
+  postId    String               @db.Uuid
+  action    RecommendationAction
+  createdAt DateTime             @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, postId, action])
+  @@index([userId, action])
+}
+
+model CarpoolRide {
+  id             String           @id @default(uuid()) @db.Uuid
+  universityId   String           @db.Uuid
+  driverId       String           @db.Uuid
+  departure      String
+  destination    String
+  departureAt    DateTime
+  lifespanType   CarpoolLifespan  @default(TODAY)
+  customUntil    DateTime?
+  seatsTotal     Int
+  seatsAvailable Int
+  fuelSplitCents Int
+  femaleOnly     Boolean          @default(false)
+  sameBatchOnly  Boolean          @default(false)
+  status         CarpoolStatus    @default(OPEN)
+  notes          String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  university University      @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  driver     User             @relation("CarpoolDriver", fields: [driverId], references: [id], onDelete: Cascade)
+  bookings   CarpoolBooking[]
+
+  @@index([universityId, departureAt])
+  @@index([driverId])
+}
+
+model CarpoolBooking {
+  id          String        @id @default(uuid()) @db.Uuid
+  rideId      String        @db.Uuid
+  passengerId String        @db.Uuid
+  seats       Int           @default(1)
+  status      BookingStatus @default(CONFIRMED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  ride      CarpoolRide @relation(fields: [rideId], references: [id], onDelete: Cascade)
+  passenger User        @relation("CarpoolPassenger", fields: [passengerId], references: [id], onDelete: Cascade)
+
+  @@unique([rideId, passengerId])
+  @@index([passengerId])
+}
+
+model Listing {
+  id               String           @id @default(uuid()) @db.Uuid
+  universityId     String           @db.Uuid
+  sellerId         String           @db.Uuid
+  title            String
+  description      String
+  priceCents       Int
+  currency         String           @default("PKR")
+  condition        ListingCondition @default(GOOD)
+  category         String
+  status           ListingStatus    @default(ACTIVE)
+  featuredUntil    DateTime?
+  moderationStatus ModerationStatus @default(APPROVED)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  deletedAt        DateTime?
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  seller     User        @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+
+  @@index([universityId, createdAt])
+  @@index([sellerId])
+}
+
+model Startup {
+  id              String        @id @default(uuid()) @db.Uuid
+  universityId    String        @db.Uuid
+  founderId       String        @db.Uuid
+  name            String
+  tagline         String
+  problem         String
+  solution        String
+  skillsNeeded    String[]      @default([])
+  supportGoalCents Int?
+  supportCount    Int           @default(0)
+  status          StartupStatus @default(ACTIVE)
+  demoUrl         String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  university   University          @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  founder      User                 @relation(fields: [founderId], references: [id], onDelete: Cascade)
+  applications StartupApplication[]
+
+  @@index([universityId, createdAt])
+}
+
+model StartupApplication {
+  id          String            @id @default(uuid()) @db.Uuid
+  startupId   String            @db.Uuid
+  applicantId String            @db.Uuid
+  role        String?
+  message     String?
+  status      ApplicationStatus @default(PENDING)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  startup   Startup @relation(fields: [startupId], references: [id], onDelete: Cascade)
+  applicant User    @relation(fields: [applicantId], references: [id], onDelete: Cascade)
+
+  @@unique([startupId, applicantId])
+  @@index([applicantId])
+}
+
+model BoostCampaign {
+  id                   String          @id @default(uuid()) @db.Uuid
+  universityId         String          @db.Uuid
+  ownerId              String          @db.Uuid
+  targetType           BoostTargetType
+  targetId             String          @db.Uuid
+  plan                 BoostPlan
+  audience             String
+  startsAt             DateTime        @default(now())
+  endsAt               DateTime
+  priceCents           Int
+  status               BoostStatus     @default(ACTIVE)
+  simulatedImpressions Int             @default(0)
+  simulatedClicks      Int             @default(0)
+  isSimulated          Boolean         @default(true)
+  createdAt            DateTime        @default(now())
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  owner      User        @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@index([universityId, status])
+}
+
+model Society {
+  id           String   @id @default(uuid()) @db.Uuid
+  universityId String   @db.Uuid
+  departmentId String?  @db.Uuid
+  name         String
+  slug         String
+  description  String?
+  adminUserId  String?  @db.Uuid
+  createdAt    DateTime @default(now())
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  department Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  adminUser  User?       @relation("SocietyAdmin", fields: [adminUserId], references: [id], onDelete: SetNull)
+
+  memberships   SocietyMembership[]
+  announcements Announcement[]
+  events        SocietyEvent[]
+  groups        Group[]
+  posts         Post[]
+  elections     Election[]
+
+  @@unique([universityId, slug])
+}
+
+model SocietyMembership {
+  societyId String       @db.Uuid
+  userId    String       @db.Uuid
+  role      SocietyRole  @default(MEMBER)
+  joinedAt  DateTime     @default(now())
+
+  society Society @relation(fields: [societyId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([societyId, userId])
+  @@index([userId])
+}
+
+model Announcement {
+  id         String   @id @default(uuid()) @db.Uuid
+  societyId  String   @db.Uuid
+  authorId   String   @db.Uuid
+  title      String
+  body       String
+  isOfficial Boolean  @default(true)
+  createdAt  DateTime @default(now())
+
+  society Society @relation(fields: [societyId], references: [id], onDelete: Cascade)
+  author  User    @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([societyId, createdAt])
+}
+
+model SocietyEvent {
+  id          String   @id @default(uuid()) @db.Uuid
+  societyId   String   @db.Uuid
+  title       String
+  description String?
+  startsAt    DateTime
+  location    String?
+  createdAt   DateTime @default(now())
+
+  society Society     @relation(fields: [societyId], references: [id], onDelete: Cascade)
+  rsvps   EventRsvp[]
+
+  @@index([societyId, startsAt])
+}
+
+model EventRsvp {
+  eventId   String   @db.Uuid
+  userId    String   @db.Uuid
+  status    String   @default("GOING")
+  createdAt DateTime @default(now())
+
+  event SocietyEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([eventId, userId])
+}
+
+model Election {
+  id           String         @id @default(uuid()) @db.Uuid
+  universityId String         @db.Uuid
+  societyId    String?        @db.Uuid
+  title        String
+  description  String?
+  startsAt     DateTime
+  endsAt       DateTime
+  status       ElectionStatus @default(DRAFT)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  university   University           @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  society      Society?              @relation(fields: [societyId], references: [id], onDelete: Cascade)
+  eligibilities ElectionEligibility[]
+  candidates   Candidate[]
+  voters       ElectionVoter[]
+  votes        ElectionVote[]
+
+  @@index([universityId, status])
+}
+
+model ElectionEligibility {
+  id           String @id @default(uuid()) @db.Uuid
+  electionId   String @db.Uuid
+  universityId String @db.Uuid
+  batchId      String? @db.Uuid
+  departmentId String? @db.Uuid
+  sectionId    String? @db.Uuid
+  societyId    String? @db.Uuid
+
+  election Election @relation(fields: [electionId], references: [id], onDelete: Cascade)
+
+  @@index([electionId])
+}
+
+model Candidate {
+  id         String   @id @default(uuid()) @db.Uuid
+  electionId String   @db.Uuid
+  userId     String   @db.Uuid
+  manifesto  String?
+  createdAt  DateTime @default(now())
+
+  election Election @relation(fields: [electionId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([electionId, userId])
+}
+
+model ElectionVoter {
+  electionId  String   @db.Uuid
+  userId      String   @db.Uuid
+  receiptHash String   @unique
+  votedAt     DateTime @default(now())
+
+  election Election @relation(fields: [electionId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([electionId, userId])
+}
+
+model ElectionVote {
+  id          String   @id @default(uuid()) @db.Uuid
+  electionId  String   @db.Uuid
+  candidateId String   @db.Uuid
+  createdAt   DateTime @default(now())
+
+  election Election @relation(fields: [electionId], references: [id], onDelete: Cascade)
+
+  @@index([electionId, candidateId])
+}
+
+model Notice {
+  id           String         @id @default(uuid()) @db.Uuid
+  universityId String         @db.Uuid
+  authorId     String         @db.Uuid
+  title        String
+  body         String
+  category     NoticeCategory @default(GENERAL)
+  publishedAt  DateTime       @default(now())
+  pinned       Boolean        @default(false)
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  author     User       @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([universityId, publishedAt])
+}
+
+model FacultyLab {
+  id           String    @id @default(uuid()) @db.Uuid
+  universityId String    @db.Uuid
+  facultyId    String    @db.Uuid
+  departmentId String?   @db.Uuid
+  title        String
+  description  String
+  positions    Int       @default(1)
+  status       LabStatus @default(OPEN)
+  createdAt    DateTime  @default(now())
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  faculty    User        @relation(fields: [facultyId], references: [id], onDelete: Cascade)
+  department Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  applications LabApplication[]
+
+  @@index([universityId, status])
+}
+
+model LabApplication {
+  id          String               @id @default(uuid()) @db.Uuid
+  labId       String               @db.Uuid
+  applicantId String               @db.Uuid
+  message     String?
+  status      LabApplicationStatus @default(PENDING)
+  createdAt   DateTime             @default(now())
+
+  lab       FacultyLab @relation(fields: [labId], references: [id], onDelete: Cascade)
+  applicant User       @relation(fields: [applicantId], references: [id], onDelete: Cascade)
+
+  @@unique([labId, applicantId])
+}
+
+model Notification {
+  id           String           @id @default(uuid()) @db.Uuid
+  universityId String           @db.Uuid
+  userId       String           @db.Uuid
+  type         NotificationType
+  title        String
+  body         String
+  data         Json?
+  readAt       DateTime?
+  createdAt    DateTime         @default(now())
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+  @@index([universityId, createdAt])
+}
+
+model ModerationFlag {
+  id           String       @id @default(uuid()) @db.Uuid
+  universityId String       @db.Uuid
+  contentType  String
+  contentId    String       @db.Uuid
+  reporterId   String?      @db.Uuid
+  reason       String
+  severity     String       @default("MEDIUM")
+  status       ReportStatus @default(OPEN)
+  reviewedById String?      @db.Uuid
+  reviewNote   String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  reporter   User?      @relation("ModerationReporter", fields: [reporterId], references: [id], onDelete: SetNull)
+  reviewedBy User?      @relation("ModerationReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([universityId, status])
+}

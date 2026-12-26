@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+.mail
+uploads
+*.log
+package-lock.json
+bun.lock
+bun.lockb

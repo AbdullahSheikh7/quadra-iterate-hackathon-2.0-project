@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg-nadia" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7DFD2"/>
+      <stop offset="55%" stop-color="#E7AC8F"/>
+      <stop offset="100%" stop-color="#C87556"/>
+    </linearGradient>
+    <linearGradient id="skin-nadia" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#C78A68"/>
+      <stop offset="100%" stop-color="#9A5F42"/>
+    </linearGradient>
+    <linearGradient id="top-nadia" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4ECE2"/>
+      <stop offset="100%" stop-color="#DFD0C0"/>
+    </linearGradient>
+    <filter id="blur-nadia" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg-nadia)"/>
+  <rect x="64" y="130" width="120" height="16" rx="8" fill="#8C5843" opacity="0.28"/>
+  <path d="M90 130 L102 82 L134 82 L146 130 Z" fill="#FFF2E6" opacity="0.55" filter="url(#blur-nadia)"/>
+  <circle cx="480" cy="145" r="140" fill="#FFE6D6" opacity="0.55" filter="url(#blur-nadia)"/>
+  <circle cx="300" cy="148" r="56" fill="#231B1C"/>
+  <path d="M92 600 C118 442, 200 404, 300 404 C400 404, 482 442, 508 600 Z" fill="url(#top-nadia)"/>
+  <rect x="266" y="344" width="68" height="84" rx="30" fill="url(#skin-nadia)"/>
+  <ellipse cx="300" cy="256" rx="83" ry="98" fill="url(#skin-nadia)"/>
+  <path d="M214 238 C218 156, 382 156, 386 238 C355 204, 245 204, 214 238 Z" fill="#231B1C"/>
+  <ellipse cx="266" cy="256" rx="7" ry="5" fill="#1D1718"/>
+  <ellipse cx="334" cy="256" rx="7" ry="5" fill="#1D1718"/>
+  <path d="M248 235 Q266 229 282 235" fill="none" stroke="#1D1718" stroke-width="4" stroke-linecap="round"/>
+  <path d="M318 235 Q334 229 352 235" fill="none" stroke="#1D1718" stroke-width="4" stroke-linecap="round"/>
+  <path d="M273 306 Q300 322 327 306" fill="none" stroke="#6E352B" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="212" cy="278" r="8" fill="#F24822" opacity="0.8"/>
+  <circle cx="388" cy="278" r="8" fill="#F24822" opacity="0.8"/>
+</svg>

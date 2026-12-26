@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280">
+  <defs>
+    <linearGradient id="sky-rr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E1D2B"/>
+      <stop offset="48%" stop-color="#6B3746"/>
+      <stop offset="80%" stop-color="#D95B3E"/>
+      <stop offset="100%" stop-color="#FF9A62"/>
+    </linearGradient>
+    <radialGradient id="bulb-rr" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#FFF5D6"/>
+      <stop offset="50%" stop-color="#FFB15E" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#F24822" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="720" height="1280" fill="url(#sky-rr)"/>
+  <!-- City twilight horizon silhouettes -->
+  <path d="M0 780 L0 690 L75 690 L75 735 L140 735 L140 645 L235 645 L235 720 L320 720 L320 670 L420 670 L420 740 L520 740 L520 655 L615 655 L615 715 L720 715 L720 780 Z" fill="#1F1A26" opacity="0.72"/>
+  <!-- Rooftop Terrace Floor & Parapet -->
+  <rect x="0" y="780" width="720" height="500" fill="#2A242B"/>
+  <rect x="0" y="760" width="720" height="32" fill="#3E353D"/>
+  <!-- Lounge Seating -->
+  <rect x="90" y="885" width="320" height="145" rx="24" fill="#EAE0D5" opacity="0.9"/>
+  <rect x="465" y="945" width="165" height="90" rx="18" fill="#5A453B"/>
+  <!-- Draped Warm Amber String Lights -->
+  <path d="M0 210 Q360 390 720 220" fill="none" stroke="#18151D" stroke-width="4"/>
+  <path d="M0 370 Q360 510 720 350" fill="none" stroke="#18151D" stroke-width="3.5"/>
+  <circle cx="95" cy="260" r="32" fill="url(#bulb-rr)"/>
+  <circle cx="220" cy="306" r="36" fill="url(#bulb-rr)"/>
+  <circle cx="360" cy="322" r="38" fill="url(#bulb-rr)"/>
+  <circle cx="500" cy="304" r="36" fill="url(#bulb-rr)"/>
+  <circle cx="625" cy="262" r="32" fill="url(#bulb-rr)"/>
+  <circle cx="145" cy="415" r="28" fill="url(#bulb-rr)"/>
+  <circle cx="295" cy="442" r="30" fill="url(#bulb-rr)"/>
+  <circle cx="445" cy="438" r="30" fill="url(#bulb-rr)"/>
+  <circle cx="590" cy="402" r="28" fill="url(#bulb-rr)"/>
+</svg>

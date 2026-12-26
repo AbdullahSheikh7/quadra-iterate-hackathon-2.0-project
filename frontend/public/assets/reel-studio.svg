@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280">
+  <defs>
+    <linearGradient id="bg-rs" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAD9C1"/>
+      <stop offset="55%" stop-color="#E5A27D"/>
+      <stop offset="100%" stop-color="#8B513A"/>
+    </linearGradient>
+    <radialGradient id="flare-rs" cx="0.82" cy="0.22" r="0.65">
+      <stop offset="0%" stop-color="#FFF0D6" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#F24822" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#F24822" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur-rs" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+  </defs>
+  <rect width="720" height="1280" fill="url(#bg-rs)"/>
+  <circle cx="590" cy="270" r="300" fill="url(#flare-rs)" filter="url(#blur-rs)"/>
+  <!-- Timber Desk -->
+  <rect x="0" y="640" width="720" height="640" fill="#B57A54"/>
+  <polygon points="0,640 720,420 720,760 0,980" fill="#FFE8CF" opacity="0.22"/>
+  <!-- Open Linen Sketchbook -->
+  <g transform="translate(80, 690) rotate(-8)">
+    <rect x="0" y="0" width="380" height="270" rx="14" fill="#FDF8F1"/>
+    <line x1="190" y1="10" x2="190" y2="260" stroke="#DFD2C3" stroke-width="4"/>
+    <path d="M35 80 Q100 40 155 110" fill="none" stroke="#C78A68" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="285" cy="120" r="46" fill="none" stroke="#F24822" stroke-width="4" opacity="0.7"/>
+  </g>
+  <!-- Vintage 35mm Film Camera -->
+  <g transform="translate(230, 415) rotate(6)">
+    <rect x="0" y="42" width="275" height="175" rx="22" fill="#232226"/>
+    <rect x="0" y="42" width="275" height="52" rx="14" fill="#D9D7D2"/>
+    <rect x="44" y="16" width="84" height="32" rx="8" fill="#C4C2BC"/>
+    <circle cx="220" cy="28" r="14" fill="#B2B0AA"/>
+    <circle cx="145" cy="136" r="64" fill="#3B3A40" stroke="#EAE8E4" stroke-width="7"/>
+    <circle cx="145" cy="136" r="42" fill="#18181C"/>
+    <circle cx="132" cy="122" r="13" fill="#FF9E7A" opacity="0.55"/>
+  </g>
+  <!-- Ceramic Espresso Cup -->
+  <circle cx="560" cy="835" r="58" fill="#FAF2E8"/>
+  <circle cx="560" cy="835" r="40" fill="#5A2B18"/>
+</svg>

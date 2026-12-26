@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+.mail/
+uploads/
+*.log
+.pg-installer.exe
+.range-test.bin
+.npm-*.log
+.eslint.log
+.typecheck.log
+.server-test.*
+.DS_Store
+bun.lockb

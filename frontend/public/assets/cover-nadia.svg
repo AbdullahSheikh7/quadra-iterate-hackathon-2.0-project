@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="wall-cn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF0E6"/>
+      <stop offset="100%" stop-color="#E7CEBC"/>
+    </linearGradient>
+    <linearGradient id="vase1-cn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E5835F"/>
+      <stop offset="100%" stop-color="#B85334"/>
+    </linearGradient>
+    <linearGradient id="vase2-cn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFBF5"/>
+      <stop offset="100%" stop-color="#DFCDBC"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#wall-cn)"/>
+  <!-- Warm diagonal window shadow -->
+  <polygon points="0,0 480,0 260,675 0,675" fill="#C9A28A" opacity="0.22"/>
+  <polygon points="780,0 1200,0 1200,675 560,675" fill="#FFF9F2" opacity="0.45"/>
+  <!-- Wooden shelves -->
+  <rect x="130" y="275" width="940" height="24" rx="8" fill="#A67454"/>
+  <rect x="130" y="535" width="940" height="24" rx="8" fill="#A67454"/>
+  <!-- Upper shelf stoneware -->
+  <path d="M240 275 C225 185, 250 135, 290 135 C330 135, 355 185, 340 275 Z" fill="url(#vase1-cn)"/>
+  <path d="M430 275 C425 225, 445 200, 480 200 C515 200, 535 225, 530 275 Z" fill="url(#vase2-cn)"/>
+  <ellipse cx="700" cy="240" rx="56" ry="35" fill="#D28E6E"/>
+  <rect x="850" y="160" width="92" height="115" rx="18" fill="url(#vase2-cn)"/>
+  <!-- Lower shelf stoneware -->
+  <path d="M310 535 C280 440, 315 375, 375 375 C435 375, 470 440, 440 535 Z" fill="url(#vase2-cn)"/>
+  <path d="M555 535 C540 465, 565 420, 610 420 C655 420, 680 465, 665 535 Z" fill="url(#vase1-cn)"/>
+  <path d="M760 535 C750 450, 775 405, 815 405 C855 405, 880 450, 870 535 Z" fill="#F24822" opacity="0.82"/>
+</svg>
