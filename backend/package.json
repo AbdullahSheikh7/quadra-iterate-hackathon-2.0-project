@@ -15,6 +15,9 @@
     "@prisma/engines",
     "prisma"
   ],
+  "overrides": {
+    "htmlparser2": "9.1.0"
+  },
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "dev:bun": "bun --watch src/server.ts",
