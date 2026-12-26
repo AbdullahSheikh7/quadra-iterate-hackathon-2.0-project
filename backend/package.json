@@ -58,7 +58,7 @@
     "secrets:gen:bun": "bun scripts/gen-secrets.ts",
     "university:domain:add": "tsx scripts/university-domain.ts add",
     "university:domain:verify": "tsx scripts/university-domain.ts verify",
-    "postinstall": "bunx prisma generate"
+    "postinstall": "npx prisma generate"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
